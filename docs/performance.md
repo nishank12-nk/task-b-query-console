@@ -32,3 +32,9 @@ Sorting took about 88 s once; size went from 1.5 GB to 1.4 GB.
 | Q3 | 14 | 0.33 |
 | Q4 | 60 | 15.88 |
 | Q5 | 31 | 1.64 |
+
+## Why the full period was faster than one day (original file)
+Likely reason: every row satisfies the full-period range, so DuckDB can drop
+the timestamp filter using file statistics and skip reading that text column.
+For one day or one month it must read and compare the timestamp of each row.
+This was not confirmed with a query plan.
