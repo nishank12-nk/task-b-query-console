@@ -1,0 +1,8 @@
+.venv/
+data/
+__pycache__/
+*.parquet
+output/
+.streamlit/secrets.toml
+docs/*.txt
+*.bak
